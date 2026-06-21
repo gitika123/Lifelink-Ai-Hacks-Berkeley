@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lifelink"
+version = "0.1.0"
+description = "LifeLink — verified multi-center blood supply coordination (shared domain package)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+# Issue 002 — MongoDB Atlas integration (src/lifelink/persistence/db.py) uses pymongo
+# for real database persistence. It is an OPTIONAL, lazily-imported dependency: the core
+# runtime never imports ``pymongo`` at module load time and falls back to DryRunDatabase
+# when it is absent, so ``dependencies = []`` above stays empty and the test suite runs
+# offline without it. Install with: pip install -e ".[mongo]"
+mongo = [
+    "pymongo>=4.0",
+]
+# Issue 017 — the Geo/Maps MCP server (mcp_servers/geo_maps/) needs the official
+# MCP Python SDK. It is an OPTIONAL, SEPARATE dependency for mcp_servers/ ONLY.
+# The core lifelink runtime (src/lifelink/) never imports ``mcp``, so
+# ``dependencies = []`` above stays empty and the demo/test suite runs without
+# it. Install with: pip install -e ".[geo-mcp]"
+geo-mcp = [
+    "mcp>=1.27,<2",
+]
+# Issue 027 — the LLM-native agent economy (src/lifelink/llm/) uses Pydantic-AI
+# to talk to ASI:One. It is an OPTIONAL, lazily-imported dependency: the core
+# runtime never imports ``pydantic_ai`` at module load time and
+# ``lifelink.llm.client`` falls back to the deterministic MockLlmClient when it
+# is absent, so ``dependencies = []`` above stays empty and the test suite runs
+# offline without it. Install with: pip install -e ".[llm]"
+llm = [
+    "pydantic-ai>=0.0.20",
+]
+# Issue 041 — Agentverse hosting + side agents (agents/config.py, agents/side_agents/)
+# uses uAgents for Agentverse mailbox registration and agent-to-agent messaging.
+# It is an OPTIONAL, lazily-imported dependency: the core runtime never imports
+# ``uagents`` at module load time and falls back to in-process behavior when it
+# is absent, so ``dependencies = []`` above stays empty and the test suite runs
+# offline without it. Install with: pip install -e ".[agentverse]"
+agentverse = [
+    "uagents>=0.15.0",
+]
+# Issue 038 — AEVS verified receipts (src/lifelink/adapters/aevs_client.py) uses
+# the Fetch.ai AEVS API for tamper-evident, signed receipts of tool calls.
+# It is an OPTIONAL, lazily-imported dependency: the core runtime never imports
+# ``requests`` at module load time and falls back to labeled simulated receipts
+# when it is absent, so ``dependencies = []`` above stays empty and the test
+# suite runs offline without it. Install with: pip install -e ".[aevs]"
+aevs = [
+    "requests>=2.31.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

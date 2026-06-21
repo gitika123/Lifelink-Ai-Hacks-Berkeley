@@ -1,0 +1,21 @@
+# LifeLink runtime dependencies.
+#
+# Issue 001 (the pure domain foundation) intentionally has ZERO runtime
+# dependencies: every domain module uses only the Python standard library so the
+# rules stay deterministic and importable without network/services.
+#
+# Issue 002 — MongoDB Atlas repository layer. Optional at runtime: when pymongo
+# is absent or MONGODB_URI is unset, the repository layer uses a JSON dry-run
+# store, so installing pymongo is only required to talk to a live Atlas cluster.
+pymongo[srv]>=4.6,<5.0
+
+# Issue 005 — local uAgents for multi-agent message passing.
+uagents>=0.18,<1.0
+
+# Issue 004 — payment/custody adapters. Both are OPTIONAL at runtime: the
+# payment gateway falls back to a dry-run (no-network) backend when `stripe` is
+# absent or STRIPE_SECRET_KEY is unset, so the demo runs without credentials.
+stripe>=9.0
+python-dotenv>=1.0
+
+# Later issues append their dependencies below (commented until adopted):
