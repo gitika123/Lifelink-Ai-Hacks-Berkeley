@@ -62,6 +62,4 @@ Copy `.env.example` to `.env` and fill in your credentials. Key variables:
 - Blood flows donor → licensed center (tested) → hospital. No peer-to-peer.
 - Fresh donations cannot serve same-day emergencies; emergencies use pre-tested stock only.
 
-## License
 
-MIT
