@@ -1,5 +1,7 @@
 # LifeLink
 
+> **1st place, Fetch.ai track, UC Berkeley AI Hackathon 2026.** [Devpost](https://devpost.com/software/lifelink-soibwr)
+
 Verified multi-center blood supply coordination — an ASI:One-driven multi-agent
 system. A hospital clinician sends a blood request in natural language and gets
 back a coordinated, paid, custody-verified response from multiple licensed
